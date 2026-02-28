@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Grocer — Farm Fresh, Cold Chain Delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --sage: #4a7c59;
+    --mint: #7ec8a0;
+    --cream: #f5f0e8;
+    --amber: #e8a020;
+    --rust: #c45c2a;
+    --ice: #e0f4ec;
+    --dark: #0d1f16;
+    --text: #1e2d24;
+    --muted: #6b7f72;
+    --white: #ffffff;
+    --card-bg: rgba(255,255,255,0.92);
+    --glass: rgba(26,58,42,0.08);
+    --border: rgba(74,124,89,0.2);
+    --shadow: 0 8px 40px rgba(26,58,42,0.12);
+    --shadow-lg: 0 20px 80px rgba(26,58,42,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
+
+  /* ===== LOADER ===== */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 24px;
+    transition: opacity 0.6s ease, visibility 0.6s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -1px;
+  }
+  .loader-logo span { color: var(--mint); }
+  .loader-bar {
+    width: 200px; height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px; overflow: hidden;
+  }
+  .loader-bar-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--mint), var(--amber));
+    border-radius: 2px;
+    animation: loadFill 1.8s ease forwards;
+  }
+  @keyframes loadFill { to { width: 100%; } }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(245,240,232,0.98);
+    box-shadow: 0 2px 20px rgba(26,58,42,0.1);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--forest); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--sage); }
+  .nav-links {
+    display: flex; gap: 36px; align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-links a.active { color: var(--sage); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn {
+    padding: 10px 24px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.2s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--sage);
+    color: var(--sage);
+  }
+  .btn-outline:hover { background: var(--sage); color: white; }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(74,124,89,0.4); }
+  .btn-green {
+    background: var(--sage);
+    color: white;
+  }
+  .btn-green:hover { background: var(--forest); transform: translateY(-1px); }
+  .btn-amber {
+    background: var(--amber);
+    color: var(--dark);
+  }
+  .btn-amber:hover { background: #d4911a; transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    padding-top: 72px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #e8f5ed 0%, var(--cream) 50%, #fef7ed 100%);
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(126,200,160,0.25) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: orb1 8s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 70%);
+    bottom: 50px; left: 100px;
+    animation: orb2 10s ease-in-out infinite;
+  }
+  @keyframes orb1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,30px)} }
+  @keyframes orb2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-20px)} }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 80px 80px 80px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 100px;
+    background: rgba(126,200,160,0.2);
+    border: 1px solid rgba(126,200,160,0.4);
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--sage); margin-bottom: 28px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero-badge::before { content: '●'; color: var(--mint); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--forest);
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+  }
+  .hero-title em { color: var(--sage); font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--muted); max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+  .hero-stats {
+    display: flex; gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--forest);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    padding: 80px 60px 80px 0;
+    display: flex; justify-content: center;
+  }
+  .hero-dashboard {
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255,255,255,0.8);
+    width: 100%; max-width: 480px;
+    overflow: hidden;
+  }
+  .dash-header {
+    background: var(--forest);
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-header h3 {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+  }
+  .dash-header-right { display: flex; gap: 8px; }
+  .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .d1 { background: #ff5f57; }
+  .d2 { background: #febc2e; }
+  .d3 { background: #28c840; }
+  .dash-body { padding: 24px; }
+  .dash-temp-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px; margin-bottom: 20px;
+  }
+  .temp-card {
+    background: var(--ice);
+    border-radius: 14px; padding: 14px;
+    text-align: center;
+    border: 1px solid rgba(126,200,160,0.3);
+  }
+  .temp-card .tc-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .temp-card .tc-val { font-family: 'Space Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--sage); margin: 4px 0; }
+  .temp-card .tc-status { font-size: 0.7rem; color: var(--mint); font-weight: 600; }
+  .temp-card.warn .tc-val { color: var(--amber); }
+  .temp-card.warn .tc-status { color: var(--amber); }
+  .dash-map-preview {
+    background: linear-gradient(135deg, #1a3a2a, #2d5a3d);
+    border-radius: 14px; height: 120px;
+    position: relative; overflow: hidden;
+    margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(126,200,160,0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126,200,160,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .map-vehicle {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: var(--amber);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 4px rgba(232,160,32,0.3);
+  }
+  .mv1 { top: 30%; left: 25%; animation: movev 4s ease-in-out infinite; }
+  .mv2 { top: 60%; left: 60%; animation: movev 5s ease-in-out infinite reverse; }
+  .mv3 { top: 20%; left: 70%; animation: movev 3.5s ease-in-out infinite; }
+  @keyframes movev { 0%,100%{transform:translate(0,0)} 50%{transform:translate(10px,5px)} }
+  .map-label { color: var(--mint); font-size: 0.75rem; font-weight: 600; z-index: 2; letter-spacing: 1px; }
+  .dash-deliveries { }
+  .del-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .del-row:last-child { border-bottom: none; }
+  .del-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .del-icon.green { background: rgba(126,200,160,0.2); }
+  .del-icon.amber { background: rgba(232,160,32,0.2); }
+  .del-icon.blue { background: rgba(64,150,210,0.15); }
+  .del-info { flex: 1; }
+  .del-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .del-time { font-size: 0.75rem; color: var(--muted); }
+  .del-badge {
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .badge-delivered { background: rgba(126,200,160,0.2); color: var(--sage); }
+  .badge-transit { background: rgba(232,160,32,0.15); color: #b8800a; }
+  .badge-loading { background: rgba(100,120,255,0.1); color: #5060d0; }
+
+  /* ===== SECTIONS ===== */
+  section { position: relative; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px;
+    color: var(--sage); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; color: var(--forest);
+    line-height: 1.15; letter-spacing: -1px;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--muted);
+    line-height: 1.7; max-width: 560px;
+    margin-top: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  /* ===== MARQUEE STRIP ===== */
+  .strip {
+    background: var(--forest);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-flex; gap: 0;
+    animation: marquee 20s linear infinite;
+  }
+  .strip-item {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--mint); font-size: 0.85rem;
+    font-weight: 500; padding: 0 32px;
+    letter-spacing: 0.5px;
+  }
+  .strip-dot { width: 4px; height: 4px; background: var(--amber); border-radius: 50%; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ===== FEATURES ===== */
+  #features {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .features-header {
+    text-align: center; margin-bottom: 80px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sage), var(--mint));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: var(--ice);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 20px;
+  }
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--forest); margin-bottom: 12px;
+  }
+  .feature-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .feature-metric {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; color: var(--sage);
+    font-weight: 700;
+  }
+
+  /* ===== PRODUCTS ===== */
+  #products {
+    padding: 120px 0;
+    background: linear-gradient(180deg, var(--cream) 0%, #eef8f2 100%);
+  }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .product-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img.green-bg { background: linear-gradient(135deg, #d4edda, #a8dbb8); }
+  .product-img.yellow-bg { background: linear-gradient(135deg, #fef3d0, #fde68a); }
+  .product-img.orange-bg { background: linear-gradient(135deg, #fde8d4, #fcbb8a); }
+  .product-img.red-bg { background: linear-gradient(135deg, #fde0da, #fba9a0); }
+  .product-img.blue-bg { background: linear-gradient(135deg, #daedfb, #a8d3f5); }
+  .product-img.purple-bg { background: linear-gradient(135deg, #ead4f5, #d4a8f0); }
+  .product-img.pink-bg { background: linear-gradient(135deg, #fce4f0, #f5aad4); }
+  .product-img.dark-bg { background: linear-gradient(135deg, #ddd4f5, #b4a8e8); }
+  .product-temp-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(26,58,42,0.85);
+    color: var(--mint);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .product-fresh-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--amber);
+    color: var(--dark);
+    font-size: 0.65rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .product-info { padding: 20px; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--forest); margin-bottom: 4px;
+  }
+  .product-origin { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-weight: 700; font-size: 1.1rem; color: var(--sage); }
+  .add-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--forest); color: white; border: none;
+    font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--sage); transform: scale(1.1); }
+  .product-quality { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .quality-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+  .quality-label { font-size: 0.75rem; color: var(--muted); }
+  .brix-val { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--sage); margin-left: auto; }
+
+  /* ===== COLD CHAIN ===== */
+  #cold-chain {
+    padding: 120px 0;
+    background: var(--forest);
+    overflow: hidden;
+  }
+  .cold-chain-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .cold-chain-content .section-label { color: var(--mint); }
+  .cold-chain-content .section-title { color: var(--cream); }
+  .cold-chain-content .section-sub { color: rgba(245,240,232,0.6); }
+  .cold-chain-steps { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 24px; padding: 24px 0;
+    border-bottom: 1px solid rgba(126,200,160,0.15);
+    position: relative;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(126,200,160,0.15);
+    border: 1px solid rgba(126,200,160,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--mint); flex-shrink: 0;
+  }
+  .step-body {}
+  .step-title { font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+  .step-desc { font-size: 0.875rem; color: rgba(245,240,232,0.55); line-height: 1.6; }
+  .step-spec {
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; color: var(--mint);
+  }
+  .cold-chain-visual { position: relative; }
+  .sensor-panel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,200,160,0.2);
+    border-radius: 24px;
+    padding: 32px;
+    backdrop-filter: blur(20px);
+  }
+  .sensor-panel h4 {
+    color: var(--mint); font-size: 0.8rem;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 24px;
+  }
+  .sensor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .sensor-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.15);
+    border-radius: 14px; padding: 16px;
+  }
+  .sensor-item .s-label { font-size: 0.7rem; color: rgba(245,240,232,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sensor-item .s-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.6rem; font-weight: 700;
+    margin: 6px 0;
+  }
+  .s-val.cold { color: #60cfff; }
+  .s-val.green { color: var(--mint); }
+  .s-val.amber { color: var(--amber); }
+  .sensor-item .s-unit { font-size: 0.7rem; color: rgba(245,240,232,0.4); }
+  .temp-chart { margin-top: 8px; }
+  .chart-bars { display: flex; gap: 4px; align-items: flex-end; height: 60px; }
+  .chart-bar {
+    flex: 1; border-radius: 4px 4px 0 0;
+    background: rgba(126,200,160,0.3);
+    transition: height 0.3s;
+  }
+  .chart-bar.active { background: var(--mint); }
+  .chart-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: rgba(245,240,232,0.4); margin-top: 8px; text-align: center; }
+  .alert-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border-radius: 10px;
+    background: rgba(232,160,32,0.1);
+    border: 1px solid rgba(232,160,32,0.2);
+    margin-top: 16px;
+  }
+  .alert-icon { font-size: 1rem; }
+  .alert-text { font-size: 0.8rem; color: rgba(245,240,232,0.7); }
+  .alert-text strong { color: var(--amber); }
+
+  /* ===== TRACKING ===== */
+  #tracking {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .tracking-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .live-map {
+    background: var(--forest);
+    border-radius: 24px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    height: 480px;
+  }
+  .map-top-bar {
+    background: rgba(0,0,0,0.3);
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .map-top-bar h4 { color: var(--cream); font-size: 0.875rem; font-weight: 600; }
+  .live-dot {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.75rem; color: var(--mint);
+  }
+  .live-dot::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--mint); border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .map-canvas {
+    height: calc(100% - 48px);
+    background: #1a2f1f;
+    position: relative;
+    overflow: hidden;
+  }
+  /* SVG Roads */
+  .map-roads {
+    position: absolute; inset: 0;
+    opacity: 0.2;
+  }
+  .route-line {
+    position: absolute;
+    height: 2px;
+    background: var(--mint);
+    transform-origin: left;
+    opacity: 0.5;
+  }
+  .r1 { top: 40%; left: 0; width: 100%; transform: rotate(-5deg); }
+  .r2 { top: 60%; left: 0; width: 80%; transform: rotate(8deg); }
+  .r3 { top: 20%; left: 20%; width: 60%; transform: rotate(15deg); }
+  .vehicle-marker {
+    position: absolute;
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer;
+  }
+  .vehicle-icon {
+    width: 40px; height: 40px;
+    background: var(--amber);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 20px rgba(232,160,32,0.5);
+    transition: transform 0.2s;
+  }
+  .vehicle-icon:hover { transform: scale(1.2); }
+  .vehicle-label {
+    background: rgba(26,58,42,0.9);
+    color: var(--cream); font-size: 0.65rem;
+    padding: 3px 8px; border-radius: 4px; margin-top: 4px;
+    white-space: nowrap;
+  }
+  .veh1 { top: 25%; left: 20%; animation: drive1 8s ease-in-out infinite; }
+  .veh2 { top: 55%; left: 55%; animation: drive2 10s ease-in-out infinite; }
+  .veh3 { top: 35%; left: 70%; animation: drive3 7s ease-in-out infinite; }
+  @keyframes drive1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,-20px)} }
+  @keyframes drive2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,30px)} }
+  @keyframes drive3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,40px)} }
+  .branch-marker {
+    position: absolute;
+    width: 20px; height: 20px;
+    background: var(--forest);
+    border: 3px solid var(--mint);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+  }
+  .bm1 { top: 15%; left: 10%; }
+  .bm2 { top: 70%; left: 75%; }
+  .bm3 { top: 45%; left: 40%; }
+  .map-legend {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 10px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--cream); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .tracking-content .section-sub { margin-bottom: 32px; }
+  .route-cards { display: flex; flex-direction: column; gap: 16px; }
+  .route-card {
+    background: white;
+    border-radius: 16px; padding: 20px;
+    border: 1px solid var(--border);
+    display: flex; gap: 16px; align-items: center;
+    transition: all 0.2s;
+  }
+  .route-card:hover { box-shadow: var(--shadow); transform: translateX(4px); }
+  .route-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .ri-amber { background: rgba(232,160,32,0.15); }
+  .ri-green { background: rgba(126,200,160,0.2); }
+  .ri-blue { background: rgba(64,150,210,0.15); }
+  .route-info { flex: 1; }
+  .route-driver { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+  .route-detail { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .route-meta { text-align: right; }
+  .route-eta { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--sage); }
+  .route-stops { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  /* ===== BRANCHES ===== */
+  #branches {
+    padding: 120px 0;
+    background: #eef7f2;
+  }
+  .branches-header { text-align: center; margin-bottom: 60px; }
+  .branches-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .branch-card {
+    background: white;
+    border-radius: 20px; padding: 32px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+  }
+  .branch-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .branch-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; font-weight: 700;
+    color: var(--mint); text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .branch-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--forest); margin-bottom: 8px;
+  }
+  .branch-address { font-size: 0.875rem; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
+  .branch-stats { display: flex; gap: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .bs-item {}
+  .bs-val { font-family: 'Space Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--forest); }
+  .bs-label { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .branch-status {
+    position: absolute; top: 24px; right: 24px;
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .status-operational { background: rgba(126,200,160,0.2); color: var(--sage); }
+  .status-maintenance { background: rgba(232,160,32,0.15); color: #b8800a; }
+
+  /* ===== MAINTENANCE ===== */
+  #maintenance {
+    padding: 120px 0;
+    background: var(--forest);
+  }
+  .maintenance-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+  .maintenance-content .section-label { color: var(--mint); }
+  .maintenance-content .section-title { color: var(--cream); }
+  .maintenance-content .section-sub { color: rgba(245,240,232,0.6); }
+  .maintenance-panel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,200,160,0.2);
+    border-radius: 24px; padding: 32px;
+  }
+  .maintenance-panel h4 {
+    color: var(--cream); font-size: 1rem; font-weight: 600;
+    margin-bottom: 24px; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(126,200,160,0.15);
+  }
+  .maintenance-list { display: flex; flex-direction: column; gap: 16px; }
+  .m-item {
+    display: flex; gap: 16px; align-items: center;
+    padding: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.1);
+    border-radius: 14px;
+  }
+  .m-icon { font-size: 1.5rem; width: 44px; text-align: center; }
+  .m-info { flex: 1; }
+  .m-title { font-size: 0.875rem; font-weight: 600; color: var(--cream); }
+  .m-subtitle { font-size: 0.775rem; color: rgba(245,240,232,0.5); margin-top: 2px; }
+  .m-date { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--mint); }
+  .m-badge {
+    padding: 4px 12px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase;
+  }
+  .mb-scheduled { background: rgba(126,200,160,0.15); color: var(--mint); }
+  .mb-overdue { background: rgba(196,92,42,0.2); color: #e88060; }
+  .mb-completed { background: rgba(255,255,255,0.1); color: rgba(245,240,232,0.5); }
+  .contact-btn-row {
+    margin-top: 24px;
+    display: flex; gap: 12px;
+  }
+  .btn-contact {
+    flex: 1; padding: 12px;
+    background: rgba(126,200,160,0.1);
+    border: 1px solid rgba(126,200,160,0.3);
+    color: var(--mint); border-radius: 12px;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    text-align: center;
+  }
+  .btn-contact:hover { background: rgba(126,200,160,0.2); }
+
+  /* ===== MODALS ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 28px;
+    padding: 48px;
+    width: 100%; max-width: 460px;
+    position: relative;
+    animation: modalIn 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-dark {
+    background: var(--dark);
+    border: 1px solid rgba(126,200,160,0.2);
+  }
+  @keyframes modalIn { from{transform:translateY(20px);opacity:0} to{transform:none;opacity:1} }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(0,0,0,0.06); border: none; cursor: pointer;
+    font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    color: var(--muted);
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.12); }
+  .modal-close.dark { background: rgba(255,255,255,0.08); color: var(--cream); }
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .modal h2.dark { color: var(--cream); }
+  .modal .modal-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 32px; }
+  .modal .modal-sub.dark { color: rgba(245,240,232,0.5); }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 8px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .form-group label.dark { color: rgba(245,240,232,0.7); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--text);
+    background: var(--cream);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input.dark-input, .form-group select.dark-input {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(126,200,160,0.2);
+    color: var(--cream);
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--sage); }
+  .form-group input.dark-input:focus { border-color: var(--mint); }
+  .form-divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 24px 0;
+  }
+  .form-divider::before, .form-divider::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--border);
+  }
+  .form-divider span { font-size: 0.8rem; color: var(--muted); }
+  .tab-switch {
+    display: flex; margin-bottom: 32px;
+    background: rgba(0,0,0,0.05); border-radius: 12px; padding: 4px;
+  }
+  .tab-switch.dark-tab { background: rgba(255,255,255,0.08); }
+  .tab-btn {
+    flex: 1; padding: 10px; border: none; background: transparent;
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; color: var(--muted);
+  }
+  .tab-btn.active { background: white; color: var(--forest); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .tab-btn.active.dark-active { background: var(--sage); color: white; }
+  .form-footer { text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
+  .form-footer a { color: var(--sage); font-weight: 600; cursor: pointer; }
+
+  /* ===== DASHBOARD VIEW ===== */
+  #admin-dashboard { display: none; }
+  #admin-dashboard.open { display: block; }
+
+  /* ===== QC PANEL ===== */
+  .qc-section {
+    padding: 120px 0;
+    background: var(--cream);
+  }
+  .qc-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .qc-visual {
+    background: white;
+    border-radius: 24px; padding: 32px;
+    border: 1px solid var(--border);
+  }
+  .qc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .qc-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--forest); }
+  .qc-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .qc-metric {
+    background: var(--ice);
+    border-radius: 14px; padding: 20px;
+    border: 1px solid rgba(126,200,160,0.2);
+  }
+  .qc-metric-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--forest); margin: 4px 0;
+  }
+  .qc-metric-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .qc-batches { }
+  .batch-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .batch-row:last-child { border-bottom: none; }
+  .batch-id {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; font-weight: 700; color: var(--sage);
+    width: 80px; flex-shrink: 0;
+  }
+  .batch-info { flex: 1; }
+  .batch-product { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .batch-date { font-size: 0.75rem; color: var(--muted); }
+  .batch-brix {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem; color: var(--sage);
+    text-align: right;
+  }
+  .batch-quality-bar {
+    height: 4px; border-radius: 2px;
+    background: var(--ice); width: 60px; position: relative;
+  }
+  .batch-quality-fill {
+    position: absolute; left: 0; top: 0; height: 100%;
+    border-radius: 2px; background: var(--sage);
+  }
+
+  /* ===== CART ===== */
+  .cart-sidebar {
+    position: fixed; top: 0; right: -420px; height: 100vh;
+    width: 420px; background: white;
+    box-shadow: -10px 0 60px rgba(0,0,0,0.15);
+    z-index: 500; transition: right 0.35s ease;
+    display: flex; flex-direction: column;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--forest);
+  }
+  .cart-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--muted); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+  .cart-item {
+    display: flex; gap: 14px; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-icon { font-size: 2rem; width: 48px; text-align: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+  .cart-item-price { font-size: 0.85rem; color: var(--sage); font-weight: 600; margin-top: 2px; }
+  .qty-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-btn { width: 28px; height: 28px; border-radius: 8px; background: var(--ice); border: 1px solid var(--border); cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .qty-btn:hover { background: var(--sage); color: white; }
+  .qty-num { font-weight: 700; font-size: 0.9rem; color: var(--text); min-width: 20px; text-align: center; }
+  .cart-footer {
+    padding: 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cart-total-label { font-weight: 600; color: var(--text); }
+  .cart-total-val { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--forest); }
+  .cart-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .cart-empty .ce-icon { font-size: 3rem; margin-bottom: 16px; }
+  
+  /* ===== COUNTER BADGE ===== */
+  .cart-count {
+    position: absolute; top: -6px; right: -6px;
+    background: var(--rust); color: white;
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 0.65rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-btn-wrapper { position: relative; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    padding: 80px 0 40px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--cream); margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--mint); }
+  .footer-desc { font-size: 0.875rem; color: rgba(245,240,232,0.5); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--mint); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul li a {
+    font-size: 0.875rem; color: rgba(245,240,232,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--mint); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(245,240,232,0.3); }
+  .footer-sla {
+    display: flex; gap: 20px; align-items: center;
+  }
+  .sla-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; color: var(--mint);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .sla-item::before { content: '✓'; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--forest); color: var(--cream);
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 600;
+    z-index: 9000; transition: transform 0.3s ease;
+    border: 1px solid rgba(126,200,160,0.3);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== NOTIFICATION BAR ===== */
+  .notif-bar {
+    background: var(--sage);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .notif-bar strong { font-weight: 700; }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ===== ADMIN PANEL ===== */
+  #admin-panel {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: #0d1f16;
+    overflow-y: auto;
+  }
+  #admin-panel.open { display: block; }
+  .admin-nav {
+    background: #0a1810;
+    padding: 0 32px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(126,200,160,0.1);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .admin-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); font-weight: 700; }
+  .admin-logo span { color: var(--mint); }
+  .admin-user { display: flex; align-items: center; gap: 12px; }
+  .admin-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; color: white; }
+  .admin-name { font-size: 0.85rem; color: rgba(245,240,232,0.7); }
+  .admin-body { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 64px); }
+  .admin-sidebar {
+    background: #0a1810;
+    border-right: 1px solid rgba(126,200,160,0.1);
+    padding: 32px 0;
+  }
+  .sidebar-nav { list-style: none; }
+  .sidebar-nav li {}
+  .sidebar-nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 24px; text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    color: rgba(245,240,232,0.5);
+    transition: all 0.2s; border-left: 3px solid transparent;
+  }
+  .sidebar-nav a:hover { color: var(--cream); background: rgba(126,200,160,0.06); }
+  .sidebar-nav a.active { color: var(--mint); background: rgba(126,200,160,0.08); border-left-color: var(--mint); }
+  .admin-content { padding: 40px; }
+  .admin-page { display: none; }
+  .admin-page.active { display: block; }
+  .admin-greeting { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 4px; }
+  .admin-date { font-size: 0.85rem; color: rgba(245,240,232,0.4); margin-bottom: 40px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+  .kpi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.15);
+    border-radius: 18px; padding: 24px;
+  }
+  .kpi-icon { font-size: 1.5rem; margin-bottom: 12px; }
+  .kpi-val { font-family: 'Space Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--cream); }
+  .kpi-label { font-size: 0.75rem; color: rgba(245,240,232,0.4); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .kpi-change { font-size: 0.75rem; font-weight: 600; margin-top: 8px; }
+  .kpi-change.up { color: var(--mint); }
+  .kpi-change.down { color: #e88060; }
+  .admin-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .admin-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.15);
+    border-radius: 18px; padding: 24px;
+  }
+  .admin-card h3 { font-size: 0.875rem; font-weight: 600; color: rgba(245,240,232,0.7); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 20px; }
+  .order-table { width: 100%; }
+  .order-table th { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(245,240,232,0.4); text-align: left; padding: 0 0 12px; }
+  .order-table td { font-size: 0.82rem; color: rgba(245,240,232,0.7); padding: 10px 0; border-top: 1px solid rgba(126,200,160,0.08); }
+  .order-table td:first-child { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--mint); }
+  .status-pill { padding: 3px 10px; border-radius: 100px; font-size: 0.68rem; font-weight: 700; }
+  .sp-delivered { background: rgba(126,200,160,0.15); color: var(--mint); }
+  .sp-transit { background: rgba(232,160,32,0.15); color: var(--amber); }
+  .sp-pending { background: rgba(255,255,255,0.08); color: rgba(245,240,232,0.5); }
+  .vehicle-list { display: flex; flex-direction: column; gap: 12px; }
+  .veh-item { display: flex; align-items: center; gap: 12px; }
+  .veh-num { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--mint); width: 60px; }
+  .veh-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; }
+  .veh-bar { height: 100%; border-radius: 3px; background: var(--mint); }
+  .veh-pct { font-size: 0.75rem; color: rgba(245,240,232,0.5); width: 36px; text-align: right; }
+  .admin-exit { background: rgba(255,255,255,0.06); border: 1px solid rgba(126,200,160,0.2); color: rgba(245,240,232,0.7); padding: 8px 20px; border-radius: 100px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all 0.2s; }
+  .admin-exit:hover { background: rgba(126,200,160,0.12); }
+  .send-msg-form { display: flex; flex-direction: column; gap: 12px; }
+  .driver-select { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .driver-chip {
+    padding: 10px; border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.15);
+    font-size: 0.8rem; color: rgba(245,240,232,0.6);
+    cursor: pointer; transition: all 0.2s;
+    text-align: center;
+  }
+  .driver-chip.selected { border-color: var(--mint); color: var(--mint); background: rgba(126,200,160,0.1); }
+  .msg-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,200,160,0.2);
+    border-radius: 12px; padding: 12px;
+    color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    resize: none; height: 80px;
+    outline: none;
+  }
+  .msg-input::placeholder { color: rgba(245,240,232,0.3); }
+  
+  /* ===== ORDER TRACKING MODAL ===== */
+  .track-steps { display: flex; flex-direction: column; gap: 0; margin-top: 24px; }
+  .track-step {
+    display: flex; gap: 16px;
+    padding: 16px 0;
+    position: relative;
+  }
+  .track-step::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 48px;
+    width: 2px; height: calc(100% - 16px);
+    background: var(--border);
+  }
+  .track-step:last-child::before { display: none; }
+  .track-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; flex-shrink: 0; z-index: 1;
+  }
+  .td-done { background: var(--sage); color: white; }
+  .td-active { background: var(--amber); color: var(--dark); box-shadow: 0 0 0 4px rgba(232,160,32,0.2); }
+  .td-pending { background: var(--ice); color: var(--muted); }
+  .track-step-info {}
+  .ts-title { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+  .ts-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .ts-time { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--sage); margin-top: 4px; }
+
+  /* ===== RESPONSIVE NAV ===== */
+  @media (max-width: 1024px) {
+    .nav-links { display: none; }
+    .hero-content { padding: 60px 40px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .cold-chain-inner { grid-template-columns: 1fr; }
+    .tracking-inner { grid-template-columns: 1fr; }
+    .branches-grid { grid-template-columns: 1fr 1fr; }
+    .maintenance-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .admin-row { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    nav { padding: 0 24px; }
+    .container { padding: 0 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .branches-grid { grid-template-columns: 1fr; }
+    .qc-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .admin-body { grid-template-columns: 1fr; }
+    .admin-sidebar { display: none; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .hero-content { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Green<span>Grocer</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- NOTIFICATION BAR -->
+<div class="notif-bar">
+  🌿 <strong>Farm-fresh delivery in 24–48 hours.</strong> Cold chain monitored 24/7 · 99% uptime SLA
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Green<span>Grocer</span></a>
+  <ul class="nav-links">
+    <li><a href="#features" class="active">Features</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#cold-chain">Cold Chain</a></li>
+    <li><a href="#tracking">Live Tracking</a></li>
+    <li><a href="#branches">Branches</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-outline" onclick="openModal('customer-login')">Login</button>
+    <div class="cart-btn-wrapper">
+      <button class="btn btn-primary" onclick="toggleCart()">🛒 Cart <span id="cart-count-badge" class="cart-count" style="display:none">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  
+  <div class="hero-content fade-up">
+    <div class="hero-badge">IoT Cold Chain Monitored</div>
+    <h1 class="hero-title">
+      Farm Fresh.<br>
+      <em>Cold Chain</em><br>
+      Delivered.
+    </h1>
+    <p class="hero-sub">From harvest to your doorstep in 24–48 hours. Every product tracked, temperature-controlled at 2–8°C, and quality-tested before dispatch.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+      <button class="btn btn-outline" onclick="openModal('customer-login')">Track My Order</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">48h</div>
+        <div class="stat-label">Max Delivery Time</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2–8°C</div>
+        <div class="stat-label">Storage Temp</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">Uptime SLA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Less Post-Harvest Loss</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-up">
+    <div class="hero-dashboard">
+      <div class="dash-header">
+        <h3>Live System Dashboard</h3>
+        <div class="dash-header-right">
+          <div class="dash-dot d1"></div>
+          <div class="dash-dot d2"></div>
+          <div class="dash-dot d3"></div>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-temp-row">
+          <div class="temp-card">
+            <div class="tc-label">Branch A</div>
+            <div class="tc-val" id="temp-a">4.2°</div>
+            <div class="tc-status">✓ Optimal</div>
+          </div>
+          <div class="temp-card">
+            <div class="tc-label">Branch B</div>
+            <div class="tc-val" id="temp-b">3.8°</div>
+            <div class="tc-status">✓ Optimal</div>
+          </div>
+          <div class="temp-card warn">
+            <div class="tc-label">Branch C</div>
+            <div class="tc-val" id="temp-c">7.1°</div>
+            <div class="tc-status">⚠ Near Limit</div>
+          </div>
+        </div>
+        <div class="dash-map-preview">
+          <div class="map-grid"></div>
+          <div class="map-vehicle mv1"></div>
+          <div class="map-vehicle mv2"></div>
+          <div class="map-vehicle mv3"></div>
+          <span class="map-label">3 VEHICLES ACTIVE</span>
+        </div>
+        <div class="dash-deliveries">
+          <div class="del-row">
+            <div class="del-icon green">🚚</div>
+            <div class="del-info">
+              <div class="del-name">Route 7 — James K.</div>
+              <div class="del-time">12 stops · ETA 2:30 PM</div>
+            </div>
+            <span class="del-badge badge-transit">In Transit</span>
+          </div>
+          <div class="del-row">
+            <div class="del-icon amber">📦</div>
+            <div class="del-info">
+              <div class="del-name">Batch #GG-2024-089</div>
+              <div class="del-time">Mangoes · Brix: 14.2°</div>
+            </div>
+            <span class="del-badge badge-delivered">QC Pass</span>
+          </div>
+          <div class="del-row">
+            <div class="del-icon blue">❄️</div>
+            <div class="del-info">
+              <div class="del-name">Cold Room 2 Alert</div>
+              <div class="del-time">Door opened · 14:22</div>
+            </div>
+            <span class="del-badge badge-loading">Auto-Logged</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip">
+  <div class="strip-inner" id="marquee">
+    <span class="strip-item">🌿 IoT Sensor Monitoring Every 5 Minutes <span class="strip-dot"></span></span>
+    <span class="strip-item">🚚 VRP Route Optimisation ≥15% Distance Reduction <span class="strip-dot"></span></span>
+    <span class="strip-item">❄️ 2–8°C ±1°C Tolerance Cold Chain <span class="strip-dot"></span></span>
+    <span class="strip-item">📊 Hybrid SQL/NoSQL Time-Series Database <span class="strip-dot"></span></span>
+    <span class="strip-item">🌿 30% Post-Harvest Loss Reduction Target <span class="strip-dot"></span></span>
+    <span class="strip-item">🚚 GPS Geofencing & Real-Time Tracking <span class="strip-dot"></span></span>
+    <span class="strip-item">❄️ Batch ID Tagging & Quality Metrics <span class="strip-dot"></span></span>
+    <span class="strip-item">📊 Kubernetes Microservices Architecture <span class="strip-dot"></span></span>
+    <span class="strip-item">🌿 IoT Sensor Monitoring Every 5 Minutes <span class="strip-dot"></span></span>
+    <span class="strip-item">🚚 VRP Route Optimisation ≥15% Distance Reduction <span class="strip-dot"></span></span>
+    <span class="strip-item">❄️ 2–8°C ±1°C Tolerance Cold Chain <span class="strip-dot"></span></span>
+    <span class="strip-item">📊 Hybrid SQL/NoSQL Time-Series Database <span class="strip-dot"></span></span>
+    <span class="strip-item">🌿 30% Post-Harvest Loss Reduction Target <span class="strip-dot"></span></span>
+    <span class="strip-item">🚚 GPS Geofencing & Real-Time Tracking <span class="strip-dot"></span></span>
+    <span class="strip-item">❄️ Batch ID Tagging & Quality Metrics <span class="strip-dot"></span></span>
+    <span class="strip-item">📊 Kubernetes Microservices Architecture <span class="strip-dot"></span></span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="features-header fade-up">
+      <div class="section-label">Platform Capabilities</div>
+      <h2 class="section-title">End-to-End Cold Chain<br>Intelligence</h2>
+      <p class="section-sub">Every touchpoint from harvest to doorstep is monitored, optimised, and documented — ensuring quality you can trust.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🌡️</div>
+        <h3>IoT Cold Monitoring</h3>
+        <p>Edge-buffered sensors sample temperature every 5 minutes across all cold rooms. TLS-secured telemetry with automated alarms and redundant logging.</p>
+        <div class="feature-metric">SAMPLE RATE: 5 MIN · ±1°C TOLERANCE</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🗺️</div>
+        <h3>VRP Route Optimisation</h3>
+        <p>Dynamic Vehicle Routing Problem solver assigns optimal routes in real-time, consolidates loads, and reduces total travel distance by 15%+.</p>
+        <div class="feature-metric">TARGET: ≥15% DISTANCE REDUCTION</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🔬</div>
+        <h3>QC & Batch Traceability</h3>
+        <p>Initial sorting with moisture and Brix sugar content tests. Every batch tagged with unique IDs for full traceability from farm to customer.</p>
+        <div class="feature-metric">BRIX · MOISTURE · BATCH ID TAGGING</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">📍</div>
+        <h3>Real-Time GPS Tracking</h3>
+        <p>Live vehicle positions with geofencing alerts. Delivery personnel tracked with full visibility for both admins and customers.</p>
+        <div class="feature-metric">GPS TELEMETRY · GEOFENCE ALERTS</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">☁️</div>
+        <h3>Cloud-Native Architecture</h3>
+        <p>Kubernetes-hosted microservices with scalable compute and object storage. Hybrid SQL/NoSQL for transactional orders and time-series sensor data.</p>
+        <div class="feature-metric">K8S · SQL + TSDB · 99% UPTIME</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🔧</div>
+        <h3>Maintenance Scheduling</h3>
+        <p>Admin portal enables staff to contact and schedule maintenance for refrigerated vehicles. Automated overdue alerts and service record tracking.</p>
+        <div class="feature-metric">SCHEDULED · TRACKED · AUTOMATED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="products-header fade-up">
+      <div>
+        <div class="section-label">Fresh Produce</div>
+        <h2 class="section-title">Farm-Direct,<br>Cold-Stored Goods</h2>
+      </div>
+      <button class="btn btn-outline">View All Products →</button>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Products rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- COLD CHAIN -->
+<section id="cold-chain">
+  <div class="container">
+    <div class="cold-chain-inner">
+      <div class="cold-chain-content fade-up">
+        <div class="section-label">Cold Chain Process</div>
+        <h2 class="section-title">From Farm to<br>Doorstep Integrity</h2>
+        <p class="section-sub">A meticulous three-stage process ensures every product maintains peak quality and safety throughout its journey.</p>
+        <div class="cold-chain-steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <div class="step-title">Collection & QC</div>
+              <div class="step-desc">Initial sorting and quality assessment. Sample-based moisture testing and Brix sugar measurement. Each batch assigned a unique ID for full traceability.</div>
+              <div class="step-spec">MOISTURE TEST · BRIX °Bx · BATCH ID GENERATION</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <div class="step-title">Cold Storage</div>
+              <div class="step-desc">Short-term controlled environment held at 2–8°C with ±1°C tolerance. IoT sensor array samples every 5 minutes. Automated alarms for threshold breaches.</div>
+              <div class="step-spec">2–8°C · ±1°C TOLERANCE · 5 MIN SAMPLING</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <div class="step-title">Distribution</div>
+              <div class="step-desc">VRP heuristic assigns optimal routes. Load consolidation for efficiency. Last-mile delivery in refrigerated vehicles with live GPS tracking.</div>
+              <div class="step-spec">VRP ROUTING · LOAD CONSOLIDATION · GPS TRACKED</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cold-chain-visual fade-up">
+        <div class="sensor-panel">
+          <h4>Live Sensor Dashboard</h4>
+          <div class="sensor-grid">
+            <div class="sensor-item">
+              <div class="s-label">Cold Room A</div>
+              <div class="s-val cold" id="crA">4.2°C</div>
+              <div class="s-unit">Last read: 2 min ago</div>
+            </div>
+            <div class="sensor-item">
+              <div class="s-label">Humidity A</div>
+              <div class="s-val green">82%</div>
+              <div class="s-unit">Target: 80–90%</div>
+            </div>
+            <div class="sensor-item">
+              <div class="s-label">Cold Room B</div>
+              <div class="s-val cold" id="crB">3.8°C</div>
+              <div class="s-unit">Last read: 1 min ago</div>
+            </div>
+            <div class="sensor-item">
+              <div class="s-label">CO₂ Level</div>
+              <div class="s-val green">0.04%</div>
+              <div class="s-unit">Normal range</div>
+            </div>
+            <div class="sensor-item">
+              <div class="s-label">Cold Room C</div>
+              <div class="s-val amber" id="crC">7.1°C</div>
+              <div class="s-unit">⚠ Approaching limit</div>
+            </div>
+            <div class="sensor-item">
+              <div class="s-label">Active Batches</div>
+              <div class="s-val green">47</div>
+              <div class="s-unit">Across 3 branches</div>
+            </div>
+          </div>
+          <div class="temp-chart">
+            <div class="chart-bars" id="chart-bars">
+              <!-- Generated by JS -->
+            </div>
+            <div class="chart-label">24-HOUR TEMPERATURE LOG (°C) — COLD ROOM A</div>
+          </div>
+          <div class="alert-row">
+            <span class="alert-icon">⚠️</span>
+            <span class="alert-text">Cold Room C: <strong>7.1°C</strong> — approaching 8°C threshold. Alarm will trigger at 8.0°C. Technician notified.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <div class="container">
+    <div class="tracking-inner">
+      <div class="live-map fade-up">
+        <div class="map-top-bar">
+          <h4>🗺 Live Fleet Map</h4>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="map-canvas">
+          <div class="map-grid" style="position:absolute;inset:0;background-image:linear-gradient(rgba(126,200,160,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(126,200,160,0.06) 1px,transparent 1px);background-size:30px 30px;"></div>
+          <!-- Route lines -->
+          <div class="route-line r1"></div>
+          <div class="route-line r2"></div>
+          <div class="route-line r3"></div>
+          <!-- Branches -->
+          <div class="branch-marker bm1" title="Branch A">A</div>
+          <div class="branch-marker bm2" title="Branch C">C</div>
+          <div class="branch-marker bm3" title="Branch B">B</div>
+          <!-- Vehicles -->
+          <div class="vehicle-marker veh1">
+            <div class="vehicle-icon">🚚</div>
+            <div class="vehicle-label">GG-001 · James K.</div>
+          </div>
+          <div class="vehicle-marker veh2">
+            <div class="vehicle-icon">🚛</div>
+            <div class="vehicle-label">GG-002 · Sarah M.</div>
+          </div>
+          <div class="vehicle-marker veh3">
+            <div class="vehicle-icon">🚐</div>
+            <div class="vehicle-label">GG-003 · David O.</div>
+          </div>
+          <div class="map-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> Vehicle</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--mint);border-radius:2px"></div> Branch</div>
+            <div class="legend-item"><div class="legend-dot" style="background:rgba(126,200,160,0.4);height:2px;border-radius:0"></div> Route</div>
+          </div>
+        </div>
+      </div>
+      <div class="tracking-content fade-up">
+        <div class="section-label">Live Fleet Tracking</div>
+        <h2 class="section-title">Every Vehicle,<br>Every Moment</h2>
+        <p class="section-sub">GPS telemetry gives real-time visibility into all delivery vehicles. Geofencing triggers automatic alerts when drivers deviate from planned routes.</p>
+        <div class="route-cards">
+          <div class="route-card">
+            <div class="route-icon ri-amber">🚚</div>
+            <div class="route-info">
+              <div class="route-driver">James Kamau — GG-001</div>
+              <div class="route-detail">Route 7 · 12 stops · Nairobi West Zone</div>
+            </div>
+            <div class="route-meta">
+              <div class="route-eta">ETA 14:30</div>
+              <div class="route-stops">4 stops remaining</div>
+            </div>
+          </div>
+          <div class="route-card">
+            <div class="route-icon ri-green">🚛</div>
+            <div class="route-info">
+              <div class="route-driver">Sarah Mwangi — GG-002</div>
+              <div class="route-detail">Route 3 · 8 stops · Westlands Zone</div>
+            </div>
+            <div class="route-meta">
+              <div class="route-eta">ETA 15:15</div>
+              <div class="route-stops">2 stops remaining</div>
+            </div>
+          </div>
+          <div class="route-card">
+            <div class="route-icon ri-blue">🚐</div>
+            <div class="route-info">
+              <div class="route-driver">David Odhiambo — GG-003</div>
+              <div class="route-detail">Route 11 · 15 stops · Karen Zone</div>
+            </div>
+            <div class="route-meta">
+              <div class="route-eta">ETA 16:00</div>
+              <div class="route-stops">9 stops remaining</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-green" style="margin-top:24px;width:100%" onclick="openModal('track-order')">📍 Track My Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QC SECTION -->
+<section class="qc-section" id="quality">
+  <div class="container">
+    <div class="qc-grid">
+      <div class="qc-visual fade-up">
+        <div class="qc-header">
+          <h3>Quality Control Centre</h3>
+          <span class="del-badge badge-delivered">Live Data</span>
+        </div>
+        <div class="qc-metrics">
+          <div class="qc-metric">
+            <div class="qc-metric-label">Batches Today</div>
+            <div class="qc-metric-val">47</div>
+          </div>
+          <div class="qc-metric">
+            <div class="qc-metric-label">QC Pass Rate</div>
+            <div class="qc-metric-val" style="color:var(--sage)">96.8%</div>
+          </div>
+          <div class="qc-metric">
+            <div class="qc-metric-label">Avg Brix Score</div>
+            <div class="qc-metric-val">12.4°</div>
+          </div>
+          <div class="qc-metric">
+            <div class="qc-metric-label">Avg Moisture</div>
+            <div class="qc-metric-val">78.2%</div>
+          </div>
+        </div>
+        <div class="qc-batches">
+          <div class="batch-row">
+            <div class="batch-id">GG-089</div>
+            <div class="batch-info"><div class="batch-product">Alphonso Mangoes</div><div class="batch-date">Feb 28 · 08:14</div></div>
+            <div class="batch-brix">14.2°Bx</div>
+            <div class="batch-quality-bar"><div class="batch-quality-fill" style="width:92%"></div></div>
+          </div>
+          <div class="batch-row">
+            <div class="batch-id">GG-088</div>
+            <div class="batch-info"><div class="batch-product">Baby Spinach</div><div class="batch-date">Feb 28 · 07:45</div></div>
+            <div class="batch-brix">6.8°Bx</div>
+            <div class="batch-quality-bar"><div class="batch-quality-fill" style="width:88%"></div></div>
+          </div>
+          <div class="batch-row">
+            <div class="batch-id">GG-087</div>
+            <div class="batch-info"><div class="batch-product">Full Cream Milk</div><div class="batch-date">Feb 28 · 06:30</div></div>
+            <div class="batch-brix">—</div>
+            <div class="batch-quality-bar"><div class="batch-quality-fill" style="width:97%"></div></div>
+          </div>
+          <div class="batch-row">
+            <div class="batch-id">GG-086</div>
+            <div class="batch-info"><div class="batch-product">Organic Tomatoes</div><div class="batch-date">Feb 27 · 17:00</div></div>
+            <div class="batch-brix">5.2°Bx</div>
+            <div class="batch-quality-bar"><div class="batch-quality-fill" style="width:82%"></div></div>
+          </div>
+          <div class="batch-row">
+            <div class="batch-id">GG-085</div>
+            <div class="batch-info"><div class="batch-product">Greek Yoghurt</div><div class="batch-date">Feb 27 · 15:20</div></div>
+            <div class="batch-brix">—</div>
+            <div class="batch-quality-bar"><div class="batch-quality-fill" style="width:95%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">Quality Assurance</div>
+        <h2 class="section-title">Tested Before<br>It Leaves Us</h2>
+        <p class="section-sub">Every batch undergoes rigorous quality checks. Brix tests measure sugar content for optimal ripeness. Moisture analysis ensures shelf life targets are met.</p>
+        <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="padding: 20px; background: var(--ice); border-radius: 14px; border-left: 4px solid var(--sage);">
+            <div style="font-weight: 700; color: var(--forest); margin-bottom: 4px;">Brix Sugar Testing</div>
+            <div style="font-size: 0.875rem; color: var(--muted);">Refractometer measurement ensures fruit has reached optimal sweetness before shipping.</div>
+          </div>
+          <div style="padding: 20px; background: var(--ice); border-radius: 14px; border-left: 4px solid var(--mint);">
+            <div style="font-weight: 700; color: var(--forest); margin-bottom: 4px;">Moisture Analysis</div>
+            <div style="font-size: 0.875rem; color: var(--muted);">Sample-based moisture testing predicts shelf life and flags produce at risk of spoilage.</div>
+          </div>
+          <div style="padding: 20px; background: var(--ice); border-radius: 14px; border-left: 4px solid var(--amber);">
+            <div style="font-weight: 700; color: var(--forest); margin-bottom: 4px;">Batch ID Traceability</div>
+            <div style="font-size: 0.875rem; color: var(--muted);">Every batch tagged with a unique ID. Full audit trail from farm origin to customer delivery.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches">
+  <div class="container">
+    <div class="branches-header fade-up">
+      <div class="section-label">Our Network</div>
+      <h2 class="section-title">Cold-Storage Branch Network</h2>
+      <p class="section-sub" style="margin: 16px auto 0; text-align: center;">Three strategically located branches with industrial refrigeration infrastructure, each IoT-monitored 24/7.</p>
+    </div>
+    <div class="branches-grid">
+      <div class="branch-card fade-up">
+        <span class="branch-status status-operational">Operational</span>
+        <div class="branch-number">Branch 001</div>
+        <div class="branch-name">Nairobi Central Hub</div>
+        <div class="branch-address">Industrial Area, Enterprise Road<br>Nairobi, Kenya</div>
+        <div class="branch-stats">
+          <div class="bs-item"><div class="bs-val">4.2°C</div><div class="bs-label">Cold Room Temp</div></div>
+          <div class="bs-item"><div class="bs-val">82%</div><div class="bs-label">Capacity Used</div></div>
+          <div class="bs-item"><div class="bs-val">18</div><div class="bs-label">Active Batches</div></div>
+        </div>
+      </div>
+      <div class="branch-card fade-up">
+        <span class="branch-status status-operational">Operational</span>
+        <div class="branch-number">Branch 002</div>
+        <div class="branch-name">Westlands Distribution</div>
+        <div class="branch-address">Parklands Road, Westlands<br>Nairobi, Kenya</div>
+        <div class="branch-stats">
+          <div class="bs-item"><div class="bs-val">3.8°C</div><div class="bs-label">Cold Room Temp</div></div>
+          <div class="bs-item"><div class="bs-val">67%</div><div class="bs-label">Capacity Used</div></div>
+          <div class="bs-item"><div class="bs-val">15</div><div class="bs-label">Active Batches</div></div>
+        </div>
+      </div>
+      <div class="branch-card fade-up">
+        <span class="branch-status status-maintenance">⚠ Maintenance</span>
+        <div class="branch-number">Branch 003</div>
+        <div class="branch-name">Karen South Depot</div>
+        <div class="branch-address">Karen Road, Karen<br>Nairobi, Kenya</div>
+        <div class="branch-stats">
+          <div class="bs-item"><div class="bs-val">7.1°C</div><div class="bs-label">Cold Room Temp</div></div>
+          <div class="bs-item"><div class="bs-val">91%</div><div class="bs-label">Capacity Used</div></div>
+          <div class="bs-item"><div class="bs-val">14</div><div class="bs-label">Active Batches</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAINTENANCE -->
+<section id="maintenance">
+  <div class="container">
+    <div class="maintenance-inner">
+      <div class="maintenance-content fade-up">
+        <div class="section-label">Operations Management</div>
+        <h2 class="section-title">Scheduled<br>Maintenance &<br>Dispatch Control</h2>
+        <p class="section-sub">Admin staff can directly contact delivery partners to schedule preventive and corrective maintenance for refrigerated vehicles and cold storage units.</p>
+        <div style="margin-top: 32px;">
+          <button class="btn btn-green" onclick="openAdminPanel()">Open Admin Portal →</button>
+        </div>
+      </div>
+      <div class="maintenance-panel fade-up">
+        <h4>Upcoming Maintenance Schedule</h4>
+        <div class="maintenance-list">
+          <div class="m-item">
+            <div class="m-icon">🚚</div>
+            <div class="m-info">
+              <div class="m-title">GG-001 Refrigeration Unit</div>
+              <div class="m-subtitle">Compressor gas top-up · James K.</div>
+              <div class="m-date">Scheduled: 01 Mar 2026 · 08:00</div>
+            </div>
+            <span class="m-badge mb-scheduled">Scheduled</span>
+          </div>
+          <div class="m-item">
+            <div class="m-icon">❄️</div>
+            <div class="m-info">
+              <div class="m-title">Branch C Cold Room Calibration</div>
+              <div class="m-subtitle">Sensor calibration & door seal check</div>
+              <div class="m-date">Due: 28 Feb 2026 — TODAY</div>
+            </div>
+            <span class="m-badge mb-overdue">Overdue</span>
+          </div>
+          <div class="m-item">
+            <div class="m-icon">🔧</div>
+            <div class="m-info">
+              <div class="m-title">GG-003 Full Service</div>
+              <div class="m-subtitle">12-month service interval · David O.</div>
+              <div class="m-date">Scheduled: 10 Mar 2026</div>
+            </div>
+            <span class="m-badge mb-scheduled">Scheduled</span>
+          </div>
+          <div class="m-item">
+            <div class="m-icon">✅</div>
+            <div class="m-info">
+              <div class="m-title">GG-002 Tyre Rotation</div>
+              <div class="m-subtitle">Completed by Sarah M.</div>
+              <div class="m-date">Completed: 25 Feb 2026</div>
+            </div>
+            <span class="m-badge mb-completed">Done</span>
+          </div>
+        </div>
+        <div class="contact-btn-row">
+          <button class="btn-contact" onclick="openAdminPanel()">📧 Contact Driver</button>
+          <button class="btn-contact" onclick="openAdminPanel()">📅 New Schedule</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Green<span>Grocer</span></div>
+        <p class="footer-desc">Farm-fresh produce delivered with cold chain integrity. From harvest to your doorstep in 24–48 hours, every step monitored and optimised.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Fresh Fruits</a></li>
+          <li><a href="#">Vegetables</a></li>
+          <li><a href="#">Dairy Products</a></li>
+          <li><a href="#">Organic Range</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">Cold Chain IoT</a></li>
+          <li><a href="#">Route Tracking</a></li>
+          <li><a href="#">QC Dashboard</a></li>
+          <li><a onclick="openAdminPanel()" href="#" style="cursor:pointer">Admin Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Branches</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Green Grocer Ltd. All rights reserved.</p>
+      <div class="footer-sla">
+        <span class="sla-item">99% Uptime SLA</span>
+        <span class="sla-item">24–48hr Delivery</span>
+        <span class="sla-item">2–8°C Cold Chain</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Customer Login Modal -->
+<div class="modal-overlay" id="customer-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('customer-login')">✕</button>
+    <h2>Welcome Back</h2>
+    <p class="modal-sub">Sign in to track your orders and manage deliveries.</p>
+    <div class="tab-switch" id="login-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+    <div id="login-form">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Your password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem" onclick="handleLogin()">Sign In</button>
+      <div class="form-divider"><span>or</span></div>
+      <button class="btn btn-outline" style="width:100%;padding:14px" onclick="openModal('admin-login');closeModal('customer-login')">🔒 Staff / Admin Login</button>
+    </div>
+    <div id="register-form" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="reg-phone" placeholder="+254 700 000 000">
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <input type="text" id="reg-address" placeholder="Your delivery address">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Create a password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem" onclick="handleRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-overlay" id="admin-login">
+  <div class="modal modal-dark">
+    <button class="modal-close dark" onclick="closeModal('admin-login')">✕</button>
+    <h2 class="dark">Staff Portal</h2>
+    <p class="modal-sub dark">Authorized personnel only. This action is logged.</p>
+    <div class="tab-switch dark-tab" id="admin-tabs">
+      <button class="tab-btn active dark-active" onclick="switchAdminTab('admin')">Admin</button>
+      <button class="tab-btn" onclick="switchAdminTab('driver')">Delivery Partner</button>
+    </div>
+    <div id="admin-form">
+      <div class="form-group">
+        <label class="dark">Staff Email</label>
+        <input type="email" class="dark-input" id="admin-email" placeholder="staff@greengrocer.com">
+      </div>
+      <div class="form-group">
+        <label class="dark">Password</label>
+        <input type="password" class="dark-input" id="admin-password" placeholder="Staff password">
+      </div>
+      <div class="form-group">
+        <label class="dark">Access Level</label>
+        <select class="dark-input" id="admin-role">
+          <option>Operations Manager</option>
+          <option>QC Supervisor</option>
+          <option>Logistics Coordinator</option>
+          <option>Branch Manager</option>
+        </select>
+      </div>
+      <button class="btn btn-green" style="width:100%;padding:14px;font-size:1rem;margin-top:8px" onclick="handleAdminLogin()">Access Portal</button>
+    </div>
+    <div id="driver-form" style="display:none">
+      <div class="form-group">
+        <label class="dark">Driver ID</label>
+        <input type="text" class="dark-input" id="driver-id" placeholder="GG-001">
+      </div>
+      <div class="form-group">
+        <label class="dark">Email / Phone</label>
+        <input type="text" class="dark-input" id="driver-email" placeholder="driver@greengrocer.com">
+      </div>
+      <div class="form-group">
+        <label class="dark">PIN</label>
+        <input type="password" class="dark-input" id="driver-pin" placeholder="4-digit PIN">
+      </div>
+      <button class="btn btn-green" style="width:100%;padding:14px;font-size:1rem;margin-top:8px" onclick="handleDriverLogin()">Driver Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- Track Order Modal -->
+<div class="modal-overlay" id="track-order">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('track-order')">✕</button>
+    <h2>Track Your Order</h2>
+    <p class="modal-sub">Enter your order ID or email to see live delivery status.</p>
+    <div class="form-group">
+      <label>Order ID or Email</label>
+      <input type="text" id="track-input" placeholder="GG-ORDER-2024 or email">
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:14px" onclick="trackOrder()">Track Now</button>
+    <div id="track-result" style="display:none; margin-top: 24px;">
+      <div class="track-steps">
+        <div class="track-step">
+          <div class="track-dot td-done">✓</div>
+          <div class="track-step-info">
+            <div class="ts-title">Order Confirmed</div>
+            <div class="ts-desc">Your order has been received and confirmed.</div>
+            <div class="ts-time">Today, 08:30 AM</div>
+          </div>
+        </div>
+        <div class="track-step">
+          <div class="track-dot td-done">✓</div>
+          <div class="track-step-info">
+            <div class="ts-title">QC & Batch Allocation</div>
+            <div class="ts-desc">Products quality-checked. Batch #GG-089 assigned.</div>
+            <div class="ts-time">Today, 09:15 AM</div>
+          </div>
+        </div>
+        <div class="track-step">
+          <div class="track-dot td-done">✓</div>
+          <div class="track-step-info">
+            <div class="ts-title">Loaded & Dispatched</div>
+            <div class="ts-desc">Loaded onto GG-001 (James K.). Cold chain: 4.2°C</div>
+            <div class="ts-time">Today, 11:00 AM</div>
+          </div>
+        </div>
+        <div class="track-step">
+          <div class="track-dot td-active">●</div>
+          <div class="track-step-info">
+            <div class="ts-title">Out for Delivery</div>
+            <div class="ts-desc">Vehicle 8.2 km from your location. ETA 2:30 PM</div>
+            <div class="ts-time">In transit</div>
+          </div>
+        </div>
+        <div class="track-step">
+          <div class="track-dot td-pending">○</div>
+          <div class="track-step-info">
+            <div class="ts-title">Delivered</div>
+            <div class="ts-desc">Awaiting completion</div>
+            <div class="ts-time">Expected: 2:30 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('checkout-modal')">✕</button>
+    <h2>Complete Order</h2>
+    <p class="modal-sub">Your fresh produce will be delivered in 24–48 hours.</p>
+    <div id="checkout-summary" style="margin-bottom: 24px;"></div>
+    <div class="form-group">
+      <label>Delivery Address</label>
+      <input type="text" id="checkout-address" placeholder="Your delivery address">
+    </div>
+    <div class="form-group">
+      <label>Preferred Delivery Window</label>
+      <select id="checkout-window">
+        <option>Morning (8:00 AM – 12:00 PM)</option>
+        <option>Afternoon (12:00 PM – 4:00 PM)</option>
+        <option>Evening (4:00 PM – 7:00 PM)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Payment Method</label>
+      <select id="checkout-payment">
+        <option>M-Pesa</option>
+        <option>Credit / Debit Card</option>
+        <option>Cash on Delivery</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem" onclick="placeOrder()">Place Order 🌿</button>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart 🛒</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">
+      <div class="ce-icon">🌿</div>
+      <p>Your cart is empty.<br>Add fresh produce to get started!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cart-total">KSH 0</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="admin-panel">
+  <div class="admin-nav">
+    <div class="admin-logo">Green<span>Grocer</span> <span style="font-size:0.7rem;opacity:0.5;font-family:'DM Sans',sans-serif;font-weight:400">Admin Portal</span></div>
+    <div class="admin-user">
+      <div class="admin-avatar" id="admin-avatar">A</div>
+      <div class="admin-name" id="admin-username">Admin User</div>
+      <button class="admin-exit" onclick="closeAdminPanel()">✕ Exit Portal</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" onclick="switchAdminPage('overview', this); return false">📊 Overview</a></li>
+        <li><a href="#" onclick="switchAdminPage('orders', this); return false">📦 Orders</a></li>
+        <li><a href="#" onclick="switchAdminPage('fleet', this); return false">🚚 Fleet Tracking</a></li>
+        <li><a href="#" onclick="switchAdminPage('cold-storage', this); return false">❄️ Cold Storage</a></li>
+        <li><a href="#" onclick="switchAdminPage('qc', this); return false">🔬 QC & Batches</a></li>
+        <li><a href="#" onclick="switchAdminPage('maintenance', this); return false">🔧 Maintenance</a></li>
+        <li><a href="#" onclick="switchAdminPage('messaging', this); return false">💬 Contact Drivers</a></li>
+      </ul>
+    </div>
+    <div class="admin-content">
+
+      <!-- Overview Page -->
+      <div class="admin-page active" id="page-overview">
+        <div class="admin-greeting" id="admin-greeting">Good afternoon, Admin</div>
+        <div class="admin-date" id="admin-date">Saturday, 28 February 2026</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">📦</div>
+            <div class="kpi-val">142</div>
+            <div class="kpi-label">Orders Today</div>
+            <div class="kpi-change up">↑ +12% vs yesterday</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🚚</div>
+            <div class="kpi-val">3</div>
+            <div class="kpi-label">Active Vehicles</div>
+            <div class="kpi-change up">All on route</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">❄️</div>
+            <div class="kpi-val">2</div>
+            <div class="kpi-label">Temp Alerts</div>
+            <div class="kpi-change down">↑ Branch C nearing limit</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">✅</div>
+            <div class="kpi-val">96.8%</div>
+            <div class="kpi-label">QC Pass Rate</div>
+            <div class="kpi-change up">↑ +1.2% this week</div>
+          </div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-card">
+            <h3>Recent Orders</h3>
+            <table class="order-table">
+              <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Status</th><th>ETA</th></tr></thead>
+              <tbody>
+                <tr><td>GG-2142</td><td>Amara Osei</td><td>6 items</td><td><span class="status-pill sp-transit">In Transit</span></td><td>14:30</td></tr>
+                <tr><td>GG-2141</td><td>Nadia Chen</td><td>3 items</td><td><span class="status-pill sp-delivered">Delivered</span></td><td>Done</td></tr>
+                <tr><td>GG-2140</td><td>James Omondi</td><td>9 items</td><td><span class="status-pill sp-transit">In Transit</span></td><td>15:00</td></tr>
+                <tr><td>GG-2139</td><td>Fatuma Hassan</td><td>4 items</td><td><span class="status-pill sp-delivered">Delivered</span></td><td>Done</td></tr>
+                <tr><td>GG-2138</td><td>Peter Njoroge</td><td>7 items</td><td><span class="status-pill sp-pending">Pending</span></td><td>16:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="admin-card">
+            <h3>Vehicle Load %</h3>
+            <div class="vehicle-list">
+              <div class="veh-item"><div class="veh-num">GG-001</div><div class="veh-bar-wrap"><div class="veh-bar" style="width:75%"></div></div><div class="veh-pct">75%</div></div>
+              <div class="veh-item"><div class="veh-num">GG-002</div><div class="veh-bar-wrap"><div class="veh-bar" style="width:45%"></div></div><div class="veh-pct">45%</div></div>
+              <div class="veh-item"><div class="veh-num">GG-003</div><div class="veh-bar-wrap"><div class="veh-bar" style="width:90%"></div></div><div class="veh-pct">90%</div></div>
+            </div>
+            <div style="margin-top: 24px; padding: 16px; background: rgba(232,160,32,0.08); border-radius: 12px; border: 1px solid rgba(232,160,32,0.2);">
+              <div style="font-size:0.8rem;font-weight:700;color:var(--amber);margin-bottom:4px;">⚠ GG-003 Near Capacity</div>
+              <div style="font-size:0.78rem;color:rgba(245,240,232,0.5);">Consider load rebalancing to GG-002 for next dispatch.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fleet Page -->
+      <div class="admin-page" id="page-fleet">
+        <div class="admin-greeting">Fleet Tracking</div>
+        <div class="admin-date" style="margin-bottom:32px">Real-time GPS positions and route progress</div>
+        <div class="admin-card" style="margin-bottom:24px">
+          <h3>Live Vehicles</h3>
+          <table class="order-table">
+            <thead><tr><th>Vehicle</th><th>Driver</th><th>Location</th><th>Speed</th><th>Temp</th><th>ETA</th><th>Stops Left</th></tr></thead>
+            <tbody>
+              <tr><td>GG-001</td><td>James Kamau</td><td>Ngong Road, 8.2km away</td><td>48 km/h</td><td><span style="color:var(--mint)">4.1°C ✓</span></td><td>14:30</td><td>4</td></tr>
+              <tr><td>GG-002</td><td>Sarah Mwangi</td><td>Parklands Rd, near dest.</td><td>32 km/h</td><td><span style="color:var(--mint)">3.9°C ✓</span></td><td>15:15</td><td>2</td></tr>
+              <tr><td>GG-003</td><td>David Odhiambo</td><td>Langata Rd, en route</td><td>55 km/h</td><td><span style="color:var(--mint)">4.3°C ✓</span></td><td>16:00</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cold Storage Page -->
+      <div class="admin-page" id="page-cold-storage">
+        <div class="admin-greeting">Cold Storage Monitoring</div>
+        <div class="admin-date" style="margin-bottom:32px">IoT sensor array — 5 minute sampling intervals</div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon">🌡️</div><div class="kpi-val" style="color:#60cfff">4.2°C</div><div class="kpi-label">Branch A Temp</div><div class="kpi-change up">✓ Within range</div></div>
+          <div class="kpi-card"><div class="kpi-icon">🌡️</div><div class="kpi-val" style="color:#60cfff">3.8°C</div><div class="kpi-label">Branch B Temp</div><div class="kpi-change up">✓ Within range</div></div>
+          <div class="kpi-card"><div class="kpi-icon">⚠️</div><div class="kpi-val" style="color:var(--amber)">7.1°C</div><div class="kpi-label">Branch C Temp</div><div class="kpi-change down">Approaching 8°C limit</div></div>
+          <div class="kpi-card"><div class="kpi-icon">📡</div><div class="kpi-val">47</div><div class="kpi-label">Active Batches</div><div class="kpi-change up">All tagged & tracked</div></div>
+        </div>
+      </div>
+
+      <!-- QC Page -->
+      <div class="admin-page" id="page-qc">
+        <div class="admin-greeting">QC & Batch Management</div>
+        <div class="admin-date" style="margin-bottom:32px">Quality control records and batch traceability</div>
+        <div class="admin-card">
+          <h3>Recent Batches</h3>
+          <table class="order-table">
+            <thead><tr><th>Batch ID</th><th>Product</th><th>Origin</th><th>Brix (°Bx)</th><th>Moisture</th><th>Quality</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>GG-089</td><td>Alphonso Mangoes</td><td>Mwea Farm</td><td>14.2</td><td>72%</td><td>A+</td><td><span class="status-pill sp-delivered">Pass</span></td></tr>
+              <tr><td>GG-088</td><td>Baby Spinach</td><td>Limuru Greens</td><td>6.8</td><td>88%</td><td>A</td><td><span class="status-pill sp-delivered">Pass</span></td></tr>
+              <tr><td>GG-087</td><td>Full Cream Milk</td><td>Brookside Dairy</td><td>—</td><td>—</td><td>A+</td><td><span class="status-pill sp-delivered">Pass</span></td></tr>
+              <tr><td>GG-086</td><td>Tomatoes</td><td>Kitengela Farm</td><td>5.2</td><td>91%</td><td>B+</td><td><span class="status-pill sp-delivered">Pass</span></td></tr>
+              <tr><td>GG-085</td><td>Cabbage</td><td>Limuru Greens</td><td>4.1</td><td>85%</td><td>B</td><td><span class="status-pill sp-transit">In Review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Maintenance Page -->
+      <div class="admin-page" id="page-maintenance">
+        <div class="admin-greeting">Maintenance Scheduling</div>
+        <div class="admin-date" style="margin-bottom:32px">Schedule and track vehicle & equipment maintenance</div>
+        <div class="admin-row">
+          <div class="admin-card">
+            <h3>Maintenance Schedule</h3>
+            <table class="order-table">
+              <thead><tr><th>Asset</th><th>Type</th><th>Assigned To</th><th>Due Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>GG-001</td><td>Refrigeration Gas Top-up</td><td>James Kamau</td><td>01 Mar 2026</td><td><span class="status-pill sp-transit">Scheduled</span></td></tr>
+                <tr><td>Branch C</td><td>Sensor Calibration</td><td>Tech Team</td><td>28 Feb 2026</td><td><span class="status-pill" style="background:rgba(196,92,42,0.2);color:#e88060">Overdue</span></td></tr>
+                <tr><td>GG-003</td><td>12-Month Service</td><td>David Odhiambo</td><td>10 Mar 2026</td><td><span class="status-pill sp-transit">Scheduled</span></td></tr>
+                <tr><td>GG-002</td><td>Tyre Rotation</td><td>Sarah Mwangi</td><td>25 Feb 2026</td><td><span class="status-pill sp-delivered">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="admin-card">
+            <h3>Schedule New Maintenance</h3>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <select class="msg-input" style="height:auto;padding:12px;resize:none">
+                <option>Select Asset — GG-001</option>
+                <option>GG-002</option>
+                <option>GG-003</option>
+                <option>Branch A Cold Room</option>
+                <option>Branch B Cold Room</option>
+                <option>Branch C Cold Room</option>
+              </select>
+              <input type="text" class="msg-input" style="height:auto" placeholder="Maintenance type">
+              <input type="date" class="msg-input" style="height:auto">
+              <button class="btn-contact" onclick="showToast('✅ Maintenance scheduled and driver notified!')">+ Schedule & Notify Driver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messaging Page -->
+      <div class="admin-page" id="page-messaging">
+        <div class="admin-greeting">Contact Delivery Partners</div>
+        <div class="admin-date" style="margin-bottom:32px">Send maintenance requests, route updates, and alerts</div>
+        <div class="admin-row">
+          <div class="admin-card">
+            <h3>Send Message</h3>
+            <div class="send-msg-form">
+              <p style="font-size:0.78rem;color:rgba(245,240,232,0.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Select Driver(s)</p>
+              <div class="driver-select">
+                <div class="driver-chip" onclick="this.classList.toggle('selected')">🚚 James K.<br><span style="font-size:0.7rem;opacity:0.6">GG-001</span></div>
+                <div class="driver-chip" onclick="this.classList.toggle('selected')">🚛 Sarah M.<br><span style="font-size:0.7rem;opacity:0.6">GG-002</span></div>
+                <div class="driver-chip" onclick="this.classList.toggle('selected')">🚐 David O.<br><span style="font-size:0.7rem;opacity:0.6">GG-003</span></div>
+                <div class="driver-chip" onclick="this.classList.toggle('selected')">📢 All Drivers</div>
+              </div>
+              <p style="font-size:0.78rem;color:rgba(245,240,232,0.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px">Message Type</p>
+              <select class="msg-input" style="height:auto;padding:12px;resize:none;margin-bottom:4px">
+                <option>Maintenance Request</option>
+                <option>Route Update</option>
+                <option>Temperature Alert</option>
+                <option>Schedule Change</option>
+                <option>General Message</option>
+              </select>
+              <textarea class="msg-input" placeholder="Type your message to the delivery partner..."></textarea>
+              <button class="btn-contact" onclick="showToast('📨 Message sent to selected drivers!')">Send Message →</button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Recent Messages</h3>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="padding:14px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(126,200,160,0.1)">
+                <div style="font-size:0.75rem;color:var(--mint);margin-bottom:4px">TO: James K. (GG-001) · 10:30 AM</div>
+                <div style="font-size:0.82rem;color:rgba(245,240,232,0.7)">Please bring GG-001 in for refrigeration gas top-up on 01 March at 8 AM.</div>
+              </div>
+              <div style="padding:14px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(126,200,160,0.1)">
+                <div style="font-size:0.75rem;color:var(--amber);margin-bottom:4px">TO: All Drivers · 09:00 AM</div>
+                <div style="font-size:0.82rem;color:rgba(245,240,232,0.7)">Reminder: Branch C is experiencing elevated temperature. Prioritize collection from Branch A/B today.</div>
+              </div>
+              <div style="padding:14px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(126,200,160,0.1)">
+                <div style="font-size:0.75rem;color:var(--mint);margin-bottom:4px">TO: David O. (GG-003) · Yesterday</div>
+                <div style="font-size:0.82rem;color:rgba(245,240,232,0.7)">GG-003 12-month service is due on 10 March. Please confirm availability.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🌿 <span id="toast-msg">Added to cart!</span></div>
+
+<script>
+// ===== STATE =====
+const cart = [];
+let cartOpen = false;
+
+const products = [
+  { id:1, name:'Alphonso Mangoes', origin:'Mwea, Kenya', price:450, icon:'🥭', bg:'yellow-bg', temp:'4–6°C', fresh:'New Arrival', brix:'14.2°Bx' },
+  { id:2, name:'Baby Spinach', origin:'Limuru, Kenya', price:180, icon:'🥬', bg:'green-bg', temp:'2–4°C', fresh:'Organic', brix:'6.8°Bx' },
+  { id:3, name:'Full Cream Milk', origin:'Brookside Dairy', price:120, icon:'🥛', bg:'blue-bg', temp:'2–6°C', fresh:'Fresh Today', brix:null },
+  { id:4, name:'Organic Tomatoes', origin:'Kitengela Farm', price:200, icon:'🍅', bg:'red-bg', temp:'4–8°C', fresh:'Organic', brix:'5.2°Bx' },
+  { id:5, name:'Fresh Strawberries', origin:'Nanyuki, Kenya', price:380, icon:'🍓', bg:'pink-bg', temp:'2–4°C', fresh:'Limited', brix:'9.4°Bx' },
+  { id:6, name:'Greek Yoghurt', origin:'KCC Dairy', price:280, icon:'🍶', bg:'purple-bg', temp:'2–4°C', fresh:'Fresh Today', brix:null },
+  { id:7, name:'Avocados (Hass)', origin:'Muranga, Kenya', price:320, icon:'🥑', bg:'dark-bg', temp:'6–8°C', fresh:'Ripe', brix:'7.1°Bx' },
+  { id:8, name:'Sweet Oranges', origin:'Kisumu, Kenya', price:250, icon:'🍊', bg:'orange-bg', temp:'4–6°C', fresh:'In Season', brix:'11.8°Bx' },
+];
+
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2000);
+});
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== FADE UP OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ===== RENDER PRODUCTS =====
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card fade-up">
+      <div class="product-img ${p.bg}">
+        <span style="font-size:4rem">${p.icon}</span>
+        <div class="product-temp-badge">${p.temp}</div>
+        <div class="product-fresh-badge">${p.fresh}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-origin">📍 ${p.origin}</div>
+        ${p.brix ? `<div class="product-quality"><div class="quality-dot"></div><div class="quality-label">QC Passed</div><div class="brix-val">${p.brix}</div></div>` : `<div class="product-quality"><div class="quality-dot"></div><div class="quality-label">QC Passed</div></div>`}
+        <div class="product-bottom">
+          <div class="product-price">KSH ${p.price}</div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.product-card').forEach(el => observer.observe(el));
+}
+renderProducts();
+
+// ===== CART =====
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...product, qty: 1 }); }
+  updateCartBadge();
+  renderCartItems();
+  showToast(`🌿 ${product.name} added to cart!`);
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  const badge = document.getElementById('cart-count-badge');
+  badge.textContent = total;
+  badge.style.display = total > 0 ? 'flex' : 'none';
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cart-items-list');
+  const totalEl = document.getElementById('cart-total');
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty"><div class="ce-icon">🌿</div><p>Your cart is empty.<br>Add fresh produce to get started!</p></div>';
+    totalEl.textContent = 'KSH 0';
+    return;
+  }
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">KSH ${item.price} each</div>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  totalEl.textContent = `KSH ${total.toLocaleString()}`;
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { cart.splice(cart.indexOf(item), 1); }
+  updateCartBadge();
+  renderCartItems();
+}
+
+function toggleCart() {
+  cartOpen = !cartOpen;
+  document.getElementById('cart-sidebar').classList.toggle('open', cartOpen);
+}
+
+function openCheckout() {
+  if (cart.length === 0) { showToast('🌿 Please add items to cart first!'); return; }
+  toggleCart();
+  const summary = document.getElementById('checkout-summary');
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  summary.innerHTML = `
+    <div style="background:var(--ice);border-radius:12px;padding:16px;border:1px solid var(--border)">
+      ${cart.map(i => `<div style="display:flex;justify-content:space-between;font-size:0.85rem;padding:4px 0"><span>${i.icon} ${i.name} x${i.qty}</span><span style="font-weight:700">KSH ${(i.price*i.qty).toLocaleString()}</span></div>`).join('')}
+      <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span style="color:var(--sage)">KSH ${total.toLocaleString()}</span></div>
+    </div>
+  `;
+  openModal('checkout-modal');
+}
+
+function placeOrder() {
+  const addr = document.getElementById('checkout-address').value;
+  if (!addr.trim()) { showToast('⚠️ Please enter delivery address!'); return; }
+  closeModal('checkout-modal');
+  cart.length = 0;
+  updateCartBadge();
+  renderCartItems();
+  showToast('✅ Order placed! You\'ll receive a confirmation shortly.');
+}
+
+// ===== MODALS =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// ===== TABS =====
+function switchTab(tab) {
+  const btns = document.querySelectorAll('#login-tabs .tab-btn');
+  btns.forEach((b, i) => b.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register')));
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+}
+
+function switchAdminTab(tab) {
+  const btns = document.querySelectorAll('#admin-tabs .tab-btn');
+  btns.forEach((b, i) => b.classList.toggle('active', (i === 0 && tab === 'admin') || (i === 1 && tab === 'driver')));
+  btns.forEach((b, i) => b.classList.toggle('dark-active', (i === 0 && tab === 'admin') || (i === 1 && tab === 'driver')));
+  document.getElementById('admin-form').style.display = tab === 'admin' ? 'block' : 'none';
+  document.getElementById('driver-form').style.display = tab === 'driver' ? 'block' : 'none';
+}
+
+// ===== LOGIN HANDLERS =====
+function handleLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-password').value;
+  if (!email || !pass) { showToast('⚠️ Please fill in all fields'); return; }
+  closeModal('customer-login');
+  showToast(`✅ Welcome back, ${email.split('@')[0]}!`);
+}
+
+function handleRegister() {
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  if (!name || !email) { showToast('⚠️ Please fill in all fields'); return; }
+  closeModal('customer-login');
+  showToast(`✅ Account created! Welcome, ${name}!`);
+}
+
+function handleAdminLogin() {
+  const email = document.getElementById('admin-email').value;
+  const pass = document.getElementById('admin-password').value;
+  const role = document.getElementById('admin-role').value;
+  if (!email || !pass) { showToast('⚠️ Please fill in all fields'); return; }
+  closeModal('admin-login');
+  openAdminPanelWith(email.split('@')[0] || 'Admin', role);
+}
+
+function handleDriverLogin() {
+  const id = document.getElementById('driver-id').value;
+  const email = document.getElementById('driver-email').value;
+  if (!id || !email) { showToast('⚠️ Please fill in all fields'); return; }
+  closeModal('admin-login');
+  showToast(`✅ Driver ${id} logged in successfully!`);
+}
+
+// ===== ADMIN PANEL =====
+function openAdminPanel() {
+  openAdminPanelWith('Admin', 'Operations Manager');
+}
+
+function openAdminPanelWith(name, role) {
+  document.getElementById('admin-panel').classList.add('open');
+  document.getElementById('admin-username').textContent = `${name} — ${role}`;
+  document.getElementById('admin-avatar').textContent = name.charAt(0).toUpperCase();
+  const now = new Date();
+  const hour = now.getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('admin-greeting').textContent = `${greet}, ${name}`;
+  document.getElementById('admin-date').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdminPanel() {
+  document.getElementById('admin-panel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchAdminPage(page, el) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(`page-${page}`).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ===== TRACK ORDER =====
+function trackOrder() {
+  const input = document.getElementById('track-input').value;
+  if (!input.trim()) { showToast('⚠️ Please enter an order ID or email'); return; }
+  document.getElementById('track-result').style.display = 'block';
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===== TEMP CHART =====
+function renderTempChart() {
+  const bars = document.getElementById('chart-bars');
+  if (!bars) return;
+  const temps = [4.1, 4.3, 4.2, 4.0, 3.9, 4.1, 4.2, 4.4, 4.3, 4.1, 4.2, 4.0, 3.8, 4.1, 4.3, 4.2, 4.1, 4.0, 4.2, 4.3, 4.4, 4.2, 4.1, 4.2];
+  bars.innerHTML = temps.map((t, i) => {
+    const h = ((t - 2) / 6) * 60;
+    const active = i === temps.length - 1;
+    return `<div class="chart-bar ${active ? 'active' : ''}" style="height:${h}px" title="${t}°C"></div>`;
+  }).join('');
+}
+renderTempChart();
+
+// ===== LIVE SENSOR SIMULATION =====
+function simulateSensors() {
+  const sensors = [
+    { id: 'crA', base: 4.2 },
+    { id: 'crB', base: 3.8 },
+    { id: 'crC', base: 7.1 },
+    { id: 'temp-a', base: 4.2 },
+    { id: 'temp-b', base: 3.8 },
+    { id: 'temp-c', base: 7.1 },
+  ];
+  sensors.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (!el) return;
+    const delta = (Math.random() - 0.5) * 0.2;
+    const val = (s.base + delta).toFixed(1);
+    el.textContent = el.textContent.includes('°C') ? `${val}°C` : `${val}°`;
+    s.base = parseFloat(val);
+  });
+}
+setInterval(simulateSensors, 5000);
+
+// ===== SMOOTH SCROLL NAV =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
